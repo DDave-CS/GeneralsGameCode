@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live weather for C&C Generals Zero Hour, Phase 1.
+r"""Live weather for C&C Generals Zero Hour, Phase 1.
 
 Fetches the current real-world weather for a place from Open-Meteo (free, no
 API key) and turns it into game settings:
