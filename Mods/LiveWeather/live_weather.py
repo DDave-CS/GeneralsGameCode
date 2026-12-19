@@ -14,7 +14,7 @@ Only the standard library is used, so it runs on any Python 3.9+.
 
 Examples:
   python live_weather.py --place "Zermatt" --dry-run
-  python live_weather.py --place "Sydney" --map-dir "%USERPROFILE%/Documents/Command and Conquer Generals Zero Hour Data/Maps/MyAlpine"
+  python live_weather.py --place "Sydney" --map-dir "$env:USERPROFILE\Documents\Command and Conquer Generals Zero Hour Data\Maps\MyAlpine"
   python live_weather.py --lat -33.87 --lon 151.21 --simulate snow --map-dir ...
 
 EA has not endorsed and does not support this product.

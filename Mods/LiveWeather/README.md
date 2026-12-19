@@ -13,21 +13,39 @@ EA has not endorsed and does not support this product.
 
 ## Use
 
-```
-cd Mods\LiveWeather
+These commands are for Windows PowerShell 5.1. Run them one line at a time, because PowerShell 5.1 does not accept `&&`. They assume the repo is cloned to `C:\Dev\GeneralsGameCode`.
 
-:: See what it would do, without writing anything
+```powershell
+# One-time setup: clone and switch to this branch
+cd C:\Dev
+git clone https://github.com/DDave-CS/GeneralsGameCode.git
+cd C:\Dev\GeneralsGameCode
+git checkout live-weather
+
+# Later updates: get the newest version of the branch
+cd C:\Dev\GeneralsGameCode
+git pull
+
+# Go to the tool folder
+cd C:\Dev\GeneralsGameCode\Mods\LiveWeather
+
+# See what it would do, without writing anything
 python live_weather.py --place "Zermatt" --dry-run
 
-:: Write the real weather into a map
-python live_weather.py --place "Knysna" --map-dir "%USERPROFILE%\Documents\Command and Conquer Generals Zero Hour Data\Maps\MyAlpine"
+# Point at your map folder once per PowerShell window
+$map = "$env:USERPROFILE\Documents\Command and Conquer Generals Zero Hour Data\Maps\MyAlpine"
 
-:: Force snow to test it, keeping the real place and time
-python live_weather.py --place "Sydney" --simulate snow --map-dir "...\Maps\MyAlpine"
+# Write the real weather into the map
+python live_weather.py --place "Knysna" --map-dir $map
 
-:: Put the map back to its own defaults
-python live_weather.py --clear --map-dir "...\Maps\MyAlpine"
+# Force snow to test it, keeping the real place and time
+python live_weather.py --place "Sydney" --simulate snow --map-dir $map
+
+# Put the map back to its own defaults
+python live_weather.py --clear --map-dir $map
 ```
+
+If `python` is not found, try `py` instead. That is the Windows Python launcher.
 
 `--game-dir` also writes `LiveWeather.ini` (time of day and condition) into the game folder. That file is used by the Phase 2 engine hook and is ignored until that hook exists.
 
@@ -44,8 +62,9 @@ python live_weather.py --clear --map-dir "...\Maps\MyAlpine"
 
 ## Tests
 
-```
-python -m unittest discover Mods/LiveWeather/tests
+```powershell
+cd C:\Dev\GeneralsGameCode
+python -m unittest discover Mods\LiveWeather\tests
 ```
 
 ## Phase 1 limits
